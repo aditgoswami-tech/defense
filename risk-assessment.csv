@@ -1,0 +1,9 @@
+ID,Threat,Likelihood,Impact,Mitigation
+R1,Phishing and malicious email attachments,High,High,"Email gateway; SPF/DKIM/DMARC; sandboxing; user awareness"
+R2,Ransomware infection,Medium,Critical,"EDR; application allowlisting; segmentation; immutable backups"
+R3,Unauthorized access to cloud resources,Medium,Critical,"Least-privilege IAM; MFA; cloud firewall; audit monitoring"
+R4,SQL injection,Medium,High,"WAF; input validation; parameterized queries; database isolation"
+R5,Lateral movement between subnets,Medium,High,"Internal segmentation firewalls; HIDS/EDR; least privilege"
+R6,Zero-day malware,Medium,Critical,"Sandboxing; behavioral detection; EDR; exploit mitigation"
+R7,Data exfiltration,Medium,Critical,"Egress filtering; DLP; network monitoring; SIEM correlation"
+R8,VPN credential compromise,Medium,High,"MFA; certificate-based authentication; restricted VPN access; anomaly detection"

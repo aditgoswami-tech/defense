@@ -1,0 +1,65 @@
+flowchart TB
+    Internet((Internet))
+    Users[External Users]
+    Internet --> Users
+
+    subgraph EDGE["ON-PREMISES PERIMETER"]
+        FW1["Perimeter NGFW<br/>Stateful inspection + WAF"]
+        NIDS1["Network IDS/IPS"]
+        DMZ["DMZ Subnet"]
+        WEB["Web / Reverse Proxy"]
+        MAIL["Email Security Gateway"]
+        FW2["Internal Segmentation Firewall"]
+    end
+
+    Users --> FW1
+    FW1 --> NIDS1
+    NIDS1 --> DMZ
+    DMZ --> WEB
+    DMZ --> MAIL
+    DMZ --> FW2
+
+    subgraph INTERNAL["ON-PREMISES INTERNAL NETWORK"]
+        APP["Application Subnet"]
+        DB["Database Subnet"]
+        ADMIN["Privileged Management Subnet"]
+        EDR1["Host EDR / HIDS"]
+    end
+
+    FW2 --> APP
+    APP --> DB
+    ADMIN --> APP
+    EDR1 -.-> APP
+    EDR1 -.-> DB
+
+    subgraph HYBRID["HYBRID CONNECTIVITY"]
+        VPN["IPsec VPN / Private Connectivity"]
+        FW3["Cloud Network Firewall"]
+    end
+
+    FW2 <-->|"Encrypted tunnel"| VPN
+    VPN <--> FW3
+
+    subgraph CLOUD["CLOUD PROVIDER - VPC"]
+        PUBLIC["Public Subnet<br/>Load Balancer / WAF"]
+        PRIVATE["Private Application Subnet"]
+        CDB["Private Database Subnet"]
+        CLOUDIDS["Cloud IDS / Flow Monitoring"]
+        CSPM["Cloud Security Monitoring"]
+    end
+
+    FW3 --> PUBLIC
+    PUBLIC --> PRIVATE
+    PRIVATE --> CDB
+    CLOUDIDS -.-> PRIVATE
+    CLOUDIDS -.-> CDB
+    CSPM -.-> CLOUD
+
+    SIEM["Central SIEM / SOC"]
+    NIDS1 -.-> SIEM
+    EDR1 -.-> SIEM
+    CLOUDIDS -.-> SIEM
+    CSPM -.-> SIEM
+    FW1 -.-> SIEM
+    FW2 -.-> SIEM
+    FW3 -.-> SIEM

@@ -1,0 +1,12 @@
+RuleID,Boundary,Source,Destination,Protocol,Port,Action,Inspection,Justification
+F01,Internet-to-DMZ,Internet,DMZ-Web-Proxy,TCP,443,ALLOW,Stateful + WAF,Publish approved HTTPS service
+F02,Internet-to-Internal,Internet,Internal-Network,ANY,ANY,DENY,Stateful,No direct internet access to internal networks
+F03,Internet-to-DMZ-Mail,Approved-Mail-Senders,DMZ-Mail-Gateway,TCP,25,ALLOW,Stateful + email filtering,Receive inbound SMTP where required
+F04,DMZ-to-App,DMZ-Web-Proxy,Application-Subnet,TCP,8443,ALLOW,Stateful + application inspection,Forward approved application requests
+F05,App-to-Database,Approved-App-Hosts,Database-Subnet,TCP,5432,ALLOW,Stateful,PostgreSQL access from approved application hosts
+F06,Internet-to-Database,Internet,Database-Subnet,ANY,ANY,DENY,Stateful,Prevent direct database exposure
+F07,Admin-to-Managed-Hosts,Admin-Jump-Host,Managed-Servers,TCP,22;3389,ALLOW,Stateful + MFA-controlled access,Restrict SSH/RDP to approved jump host
+F08,OnPrem-to-Cloud,Approved-OnPrem-Workloads,Approved-Cloud-Workloads,TCP,Documented-Ports,ALLOW,Stateful + IPsec,Permit documented hybrid application flows only
+F09,Cloud-to-OnPrem,Approved-Cloud-Workloads,Approved-OnPrem-Workloads,TCP,Documented-Ports,ALLOW,Stateful + IPsec,Permit documented return/application flows only
+F10,Outbound-Egress,Internal-and-Cloud-Workloads,Approved-Destinations,TCP,Approved-Ports,ALLOW,Stateful + DNS/URL controls,Restrict outbound destinations and services
+F99,All-boundaries,ANY,ANY,ANY,ANY,DENY,Log denied traffic,Default-deny catch-all
